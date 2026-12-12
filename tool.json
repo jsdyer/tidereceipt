@@ -1,13 +1,16 @@
 {
   "id": "tidereceipt",
   "title": "Tide Receipt",
-  "description": "Compare saved hourly tide predictions with measured water levels at Canadian gauges from Vancouver to Charlottetown.",
+  "description": "Compare saved Canadian tide predictions with gauge readings, or replay six-minute NOAA tides and measured levels on dates you choose.",
   "category": "places",
   "tags": [
     "tides",
     "Canadian tide gauges",
     "predictions",
-    "water levels"
+    "water levels",
+    "NOAA CO-OPS",
+    "US tides",
+    "MLLW"
   ],
   "icon": "history",
   "url": "/tidereceipt/",
@@ -15,9 +18,9 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Canadian Hydrographic Service tide predictions are saved before their target hours and matched to gauge readings.",
-    "cadence": "Every 6 hours"
+    "mode": "mixed",
+    "detail": "Canadian Hydrographic Service receipts match predictions saved in advance to later readings. NOAA CO-OPS supplies historical replays and on-demand comparisons.",
+    "cadence": "Canadian gauges every 6 hours · NOAA on request"
   },
   "result_directory": {
     "path": "stations/",

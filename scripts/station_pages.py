@@ -79,7 +79,7 @@ def render_page(title, description, canonical, prefix, heading, body):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Tide Receipt</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{canonical}"><link rel="stylesheet" href="{prefix}style.css"></head>
 <body><a class="skip" href="#main">Skip to station data</a><header class="top"><a class="brand" href="{prefix}">Tide Receipt</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
-<main id="main" class="station-page"><nav aria-label="Station navigation"><a href="{prefix}stations/">Browse all tide stations</a></nav>
+<main id="main" class="station-page"><nav aria-label="Station navigation"><a href="{prefix}stations/">Browse Canadian stations</a><a href="{prefix}us/">US · NOAA replay</a></nav>
 <h1>{escape(heading)}</h1>{body}<p class="caption">No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>{NOTICE}</main></body></html>'''
 
 
@@ -87,7 +87,7 @@ def write_station_pages(output, tool, data, manifest):
     root_url = "https://coolcode.ca" + tool["url"]
     directory = output / "stations"
     directory.mkdir()
-    paths = ["stations/"]
+    paths = ["stations/", "us/"]
     entries = []
     codes = {r["entity"] for r in manifest}
     for station in STATIONS:

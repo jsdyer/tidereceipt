@@ -75,10 +75,11 @@ class BuildTests(unittest.TestCase):
         output = self.root / "dist"
         paths = [node.text for node in ET.parse(output / "sitemap.xml").findall("./{*}url/{*}loc")]
         self.assertIn("https://coolcode.ca/tidereceipt/stations/saint-john/", paths)
+        self.assertIn("https://coolcode.ca/tidereceipt/us/", paths)
         self.assertEqual(len(paths), len(set(paths)))
         for url in paths:
             local = url.removeprefix("https://coolcode.ca/tidereceipt/")
-            self.assertTrue(local.startswith("stations/"))
+            self.assertTrue(local.startswith("stations/") or local == "us/")
             self.assertIn(f'rel="canonical" href="{url}"', (output / local / "index.html").read_text())
 
     def test_browser_access_is_explicit(self):

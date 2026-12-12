@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US tide replay · NOAA gauge readings and predictions · Tide Receipt</title>
+<meta name="description" content="Explore NOAA coastal water levels at six-minute intervals. Search by gauge, choose a date and see when measured levels rose above or fell below the predicted tide.">
+<meta name="coolcode-tool" content="tidereceipt">
+<link rel="canonical" href="https://coolcode.ca/tidereceipt/us/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./replay.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./replay.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#search">Skip to gauges</a>
+<header class="top"><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+<nav aria-label="Page"><a href="../stations/">Station histories</a><a href="#method">Sources &amp; method</a><a href="https://github.com/jsdyer/tidereceipt">Source code</a></nav></header>
+<main>
+<nav class="tide-tabs" aria-label="Tide Receipt views"><a href="../">Canada · Saved tides</a><a aria-current="page" href="./">US · NOAA replay</a></nav>
+<div class="lead">
+  <h1>US tide replay</h1>
+  <p>When did the water rise above the predicted tide? Check the gauge every six minutes.</p>
+  <p class="caption">No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+  <p class="caption">For historical exploration only. Do not use for navigation or flood decisions.</p>
+</div>
+<noscript>Enable JavaScript to compare the six-minute records or <a href="https://tidesandcurrents.noaa.gov/">visit NOAA</a>.</noscript>
+<div class="tools" id="jump-links"><a href="#results" id="shortcut">See the chart ↓</a><a href="#search">Pick a gauge ↓</a></div>
+<div class="examples" id="examples"><strong>Saved replays</strong></div>
+<section id="search" aria-label="Find a tide gauge">
+<form id="lookup">
+  <fieldset disabled id="controls"><legend>Choose a NOAA gauge and up to 31 days in UTC</legend>
+    <div class="query">
+      <label>Find a gauge<input type="search" placeholder="City, state code or station ID" id="filter" maxlength="90"></label>
+      <label><span id="count">Tidal gauges</span><select id="station" required></select></label>
+      <label>First day<input type="date" id="from" required></label>
+      <label>Last day<input type="date" id="to" required></label>
+      <button type="submit" id="load">Load NOAA data</button>
+    </div>
+    <div class="tools">
+      <button type="button" id="refresh">Refresh gauge list</button>
+      <button type="button" id="one">First day only</button>
+      <button type="button" id="week">Last 7 complete days</button>
+      <button type="button" id="random">Surprise me</button>
+    </div>
+  </fieldset>
+</form>
+<p class="caption" id="directory"></p>
+<p class="caption">Searching and choosing dates stays on this device. Loading sends the gauge ID and dates to NOAA. Refreshing requests the public directory. <a href="#method">How it works</a></p>
+<p id="status" role="status">Opening saved records…</p>
+</section>
+<section id="results" aria-labelledby="gauge" hidden>
+  <h2 id="gauge" tabindex="-1"></h2>
+  <p id="period"></p>
+  <div class="plot-panel">
+    <div class="plot-head">
+      <div class="views" role="group" aria-label="Chart measure">
+        <button id="levels" aria-pressed="true">Water levels</button><button id="gap" aria-pressed="false">Difference</button>
+      </div>
+      <div class="legend" id="legend"><span class="pred-key">Predicted tide</span><span class="obs-key">Gauge</span></div>
+    </div>
+    <p id="plot-unit" class="caption"></p>
+    <div id="canvas"><canvas id="plot" role="img" aria-label="Gauge and prediction chart. Use the slider to explore all readings."></canvas></div>
+    <input id="time" type="range" aria-label="Step through six-minute readings" min="0" max="1" value="0">
+    <div class="scrub"><strong id="stamp"></strong><button id="previous" aria-label="Previous six minutes">−6 min</button><button id="next" aria-label="Next six minutes">+6 min</button></div>
+    <div class="values"><span>Prediction<strong id="pred"></strong></span><span>Gauge<strong id="actual"></strong></span><span>Prediction − gauge<strong id="diff"></strong></span></div>
+    <p id="meaning" role="status"></p>
+    <div class="tools"><button id="jump">Largest difference</button><button id="highest">Highest matched water</button><a id="share">Link to this reading</a></div>
+    <p class="caption" id="shared" role="status"></p>
+  </div>
+  <p id="summary"></p><p class="caption" id="quality"></p>
+  <div class="tools"><a href="#search">Change gauge or dates ↑</a><button id="export">Download CSV</button><a id="official">NOAA station</a><a id="rawLevel">Gauge data</a><a id="rawTide">Tide data</a></div>
+  <details id="records"><summary>Table of measurements</summary>
+    <label>Day in UTC<select id="day"></select></label>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Water levels in metres">
+      <table><caption>Metres relative to local MLLW. A negative difference means the gauge was higher.</caption>
+      <thead><tr><th>UTC</th><th>Prediction</th><th>Gauge</th><th>Prediction − gauge</th><th>Quality</th><th>Flags</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+    </div>
+  </details>
+</section>
+<section class="method" id="method"><div>
+  <h2>Reading a tide replay</h2>
+  <p>NOAA’s tide prediction models the astronomical tide. Wind, air pressure and river flow can all affect the gauge. A gap alone cannot tell you what caused it.</p>
+  <p>For example, The Battery in New York recorded 4.284 m at 01:24 UTC on 30 October 2012. The predicted tide was 1.441 m, so the gauge stood 2.843 m higher. Tide Receipt subtracts the gauge from the prediction, giving −2.843 m.</p>
+  <p>Both lines use the same local zero, Mean Lower Low Water (MLLW). Each station has its own reference level. Comparing raw heights at different harbours or against Canadian chart datum can mislead.</p>
+  <p>NOAA supplies the predictions available at lookup time. The <a href="../">Canadian receipts</a> track predictions saved in advance. This US view shows a historical comparison and has no lead-time score.</p>
+  <p>All times use UTC. We join exact six-minute timestamps from a single gauge. Blanks mark unavailable readings, inferred values or unknown quality. Preliminary figures can change. We retain other flagged readings and show their flags in the table and CSV.</p>
+</div><aside>
+  <h3>NOAA CO-OPS</h3>
+  <p>Search active tidal gauges, including territories and partner stations, or enter a seven-digit NOAA station number for a historical gauge. Coverage varies. Some stations provide only highs and lows.</p>
+  <ul>
+    <li><a href="https://api.tidesandcurrents.noaa.gov/api/prod/">Predictions and water levels</a></li>
+    <li><a href="https://api.tidesandcurrents.noaa.gov/mdapi/prod/">Station directory</a></li>
+    <li><a href="https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html">Quality codes and data flags</a></li>
+    <li><a href="https://tidesandcurrents.noaa.gov/disclaimers.html">NOAA limitations</a></li>
+  </ul>
+  <p>Saved replays open locally. Links to new comparisons fill in the form for a fresh lookup. NOAA may revise earlier values.</p>
+</aside></section>
+</main>
+<footer><span>By Jeffrey Dyer · Independent interpretation of NOAA data</span><a href="https://coolcode.ca/report/?tool=tidereceipt">Report an issue</a><a href="https://github.com/jsdyer/tidereceipt">Repository &amp; setup</a></footer>
+</body></html>
