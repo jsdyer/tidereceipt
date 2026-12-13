@@ -37,5 +37,7 @@ def main():
         states.append({'name':station.name,'status':'collected' if observation_count else 'predictions saved; gauge readings unavailable'})
     for receipt in records:save(receipt)
     status(states)
+    from coasts import refresh
+    refresh()
     print(f'Saved {len(records)} CHS receipts; future predictions are kept separate from observations.')
 if __name__=='__main__':main()

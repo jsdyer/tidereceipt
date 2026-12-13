@@ -94,6 +94,8 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
+        coasts = stage / "coasts/index.html"
+        coasts.write_text(coasts.read_text().replace("{{CHS_NOTICE}}", NOTICE), encoding="utf-8")
         (stage / ".nojekyll").touch()
         from build_data import assemble
         assemble(root, stage, tool)

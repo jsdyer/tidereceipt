@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada and the Netherlands · Compare coastal gauges · Tide Receipt</title>
+<meta name="description" content="Compare the measured rise and fall of water at Canadian and Dutch harbours on the same day. Find the Dutch gauge with the closest daily range.">
+<meta name="coolcode-tool" content="tidereceipt">
+<link rel="canonical" href="https://coolcode.ca/tidereceipt/coasts/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../us/replay.css"><link rel="stylesheet" href="./coasts.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./coasts.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#search">Skip to gauges</a>
+<header class="top"><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+<nav aria-label="Page"><a href="../stations/">Station histories</a><a href="#method">Sources &amp; method</a><a href="https://github.com/jsdyer/tidereceipt">Source code</a></nav></header>
+<main>
+<nav class="tide-tabs" aria-label="Tide Receipt views"><a href="../">Canada · Saved tides</a><a href="../us/">US · NOAA replay</a><a aria-current="page" href="./">Canada &amp; the Netherlands</a></nav>
+<div class="lead">
+  <h1>How far did the water move?</h1>
+  <p>Choose a Canadian harbour. Follow the rise and fall over a day, then find a Dutch gauge with a similar range.</p>
+  <p class="caption">Historical observations only. This product is not to be used for navigation.</p>
+</div>
+<div class="examples" id="examples"></div>
+<section id="search" aria-label="Choose gauges">
+  <div class="controls">
+    <label>Canada<select id="ca" disabled></select></label>
+    <label>The Netherlands<select id="nl" disabled></select></label>
+    <label>Full day in UTC<select id="day" disabled></select></label>
+    <button id="latest" disabled>Latest day</button>
+  </div>
+  <p id="status" role="status">Checking for shared dates…</p>
+</section>
+<section id="results" hidden>
+  <div class="ranges" aria-live="polite">
+    <div><span id="nameA"></span><strong id="rangeA"></strong><span id="extremesA"></span></div>
+    <div><span id="nameB"></span><strong id="rangeB"></strong><span id="extremesB"></span></div>
+  </div>
+  <p id="meaning"></p>
+  <div class="plot-panel">
+    <div class="views">
+      <button id="hours" aria-pressed="true">Hourly change from midnight</button>
+      <button id="days" aria-pressed="false">Daily ranges</button>
+      <a id="share">Link to this view</a>
+    </div>
+    <p id="plot-unit"></p>
+    <div id="canvas"><svg id="plot" role="img" aria-describedby="plot-unit"></svg></div>
+    <input type="range" id="time" min="0" max="23" value="12" aria-label="Reading">
+    <div class="scrub">
+      <button id="prev" aria-label="Previous reading">←</button>
+      <button id="next" aria-label="Next reading">→</button>
+      <strong id="stamp"></strong>
+      <span id="readA"></span><span id="readB"></span>
+    </div>
+    <p class="caption">Tap the chart or move the slider. A solid line shows Canada. A dashed line shows the Netherlands.</p>
+  </div>
+  <div class="tools"><button id="export">Download CSV</button>
+    <a id="station">Canadian station history</a><a id="home">Check Canadian predictions</a>
+  </div>
+  <section class="match">
+    <h2>Which Dutch gauge came closest?</h2>
+    <p id="closest"></p>
+    <div id="matches"></div>
+  </section>
+  <details id="records"><summary>Check the readings and source receipts</summary>
+    <div id="proof"></div>
+    <div class="table-wrap"><table><thead><tr><th>Hour UTC</th><th id="tableA"></th><th id="tableB"></th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  </details>
+</section>
+<section class="method" id="method">
+<h2>Sources &amp; method</h2>
+<p>A daily range is the highest hourly reading minus the lowest, using 00:00 through 23:00 UTC. A gauge’s zero depends on local survey conventions. Each line starts at its own midnight reading so the changes can be compared across coasts. Water level also responds to wind, pressure and river flow. The actual high or low can fall between hours.</p>
+<p>Only dates with all 24 readings from both gauges appear. The closest match has the smallest difference between daily ranges, regardless of when highs and lows occurred. The list covers eight Dutch gauges. A missing station has no complete record for that date. Daily lines break over missing dates.</p>
+<p><a href="https://tides.gc.ca/en/web-services-offered-canadian-hydrographic-service">Canadian Hydrographic Service</a> hourly observations use chart datum and quality flag 1. The Canadian collector runs every six hours. <a href="https://rijkswaterstaatdata.nl/onze-data/waterdata/">Rijkswaterstaat WaterWebservices</a> (<a href="https://rijkswaterstaatdata.nl/ondersteuning-extern/waterwebservices/#h87bbc5ae-4ddf-4b53-987d-880b76a9d0b4">CC0</a>) supplies Dutch hourly samples from ten-minute surface water levels in centimetres relative to NAP, converted here to metres. We check daily and take quality code 00. Recent observations may be provisional.</p>
+<p>Dates and gauges stay in your browser. The chart loads saved readings from CoolCode. Shared links include the selected gauges, date and view. No account or location access is needed.</p>
+</section>
+{{CHS_NOTICE}}
+</main>
+<footer><span>An independent CoolCode project.</span><a href="https://coolcode.ca/report/?tool=tidereceipt" referrerpolicy="no-referrer">Report an issue</a><a href="https://github.com/jsdyer/tidereceipt">Repository &amp; setup</a></footer>
+</body></html>

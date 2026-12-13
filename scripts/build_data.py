@@ -31,3 +31,5 @@ def assemble(root,output,tool):
     shutil.copytree(root/'archive',output/'archive')
     from station_pages import write_station_pages
     write_station_pages(output, tool, data, manifest)
+    from coasts import publish
+    publish(root, output, receipts)

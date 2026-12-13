@@ -1,0 +1,45 @@
+.controls{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr auto;align-items:end}
+.controls button{height:46px}
+#status{font-size:.88rem;font-weight:500}
+.ranges{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.94rem}
+.ranges>div{background:white;padding:11px 17px;border-left:4px solid var(--sea)}
+.ranges>div+div{border-color:var(--gauge)}
+.ranges strong{display:block;font-size:1.8rem;line-height:1.2;color:var(--sea)}
+.ranges span:last-child{font-size:.8rem;color:var(--muted)}
+.ranges>div+div strong,#readB{color:var(--gauge)}
+#readA{color:var(--sea)}
+#readA,#readB{font-weight:680}
+#plot text{font-size:12px;fill:var(--muted)}
+#plot .a{stroke:var(--sea)}
+#plot .b{stroke:var(--gauge)}
+#plot circle.a{fill:var(--sea)}
+#plot circle.b{fill:var(--gauge)}
+#share{margin-left:auto;font-size:.9rem}
+.match{margin-top:2rem}
+.match h2{font-size:clamp(1.75rem,3vw,2.6rem)}
+#matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+#matches button{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);background:white;border:1px solid #95b9c2;text-align:left;padding:10px}
+#matches button[aria-pressed=true],#matches button:hover{color:white;background:var(--sea)}
+#matches strong{white-space:nowrap}
+#prev:disabled,#next:disabled{opacity:.55;cursor:default}
+#records a{display:inline-block}
+.method{margin-top:0}
+@media(max-width:790px){
+.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls label{min-width:0}
+}
+@media(max-width:540px){
+.controls{grid-template-columns:minmax(0,1fr);gap:6px}
+.controls label{gap:2px}
+.ranges{gap:6px}
+.ranges>div{padding:8px;font-size:.8rem}
+.ranges strong{font-size:1.25rem}
+.ranges span:first-child{display:block;min-height:3.4em;line-height:1.15}
+.ranges span:last-child{font-size:.72rem;line-height:1.25;display:block}
+#share{margin-left:0}
+#matches{grid-template-columns:1fr 1fr}
+#matches button{display:block;font-size:.8rem;overflow-wrap:anywhere}
+#matches strong{display:block}
+#readA,#readB{width:100%}
+}
+.method{display:block;padding-block:30px}.method p{max-width:75ch}.method h2{margin-bottom:16px}

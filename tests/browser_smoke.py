@@ -7,6 +7,38 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
+def check_coasts(page, shots):
+    page.click('.tide-tabs a[href="./coasts/"]')
+    page.wait_for_selector("#plot path")
+    assert page.input_value("#ca") == "07735"
+    assert page.input_value("#nl") == "hoekvanholland"
+    assert page.locator("#plot path").count() == 2
+    for width in [320, 1280]:
+        page.set_viewport_size({'width':width,'height':900})
+        page.click("#days")
+        page.click("#prev")
+        assert page.input_value("#day") in page.url
+        page.click("#hours")
+        page.locator("#matches button").first.click()
+        assert page.locator('#matches button[aria-pressed=true]').count() == 1
+        page.click("#next")
+        selected = page.url
+        page.reload()
+        page.wait_for_selector("#plot path")
+        assert page.url == selected
+        assert page.input_value("#nl") in selected
+        page.click("#records summary")
+        assert page.locator("#rows tr").count()==24
+        assert page.locator("#proof a").count()>=2
+        with page.expect_download() as download:
+            page.click("#export")
+        assert len(download.value.path().read_text().splitlines())==25
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.screenshot(path=str(shots/f'coasts-{width}.png'),full_page=True)
+        page.click("#records summary")
+    page.click('.tide-tabs a[href="../"]')
+    page.wait_for_selector("#chart svg")
+
 def check_noaa(page, shots):
     """No network dependency. Use the published examples to check the request flow."""
     history = json.loads((ROOT/'dist/us/history.json').read_text())
@@ -27,7 +59,7 @@ def check_noaa(page, shots):
         page.set_viewport_size({'width':width,'height':900})
         page.click('.tide-tabs a[href="./us/"]')
         page.wait_for_selector('#results')
-        assert page.locator('.tide-tabs a:visible').count()==2
+        assert page.locator('.tide-tabs a:visible').count()==3
         assert page.inner_text('#diff')=='-2.843 m'
         assert 'above' in page.inner_text('#meaning')
         page.click('#gap')
@@ -95,6 +127,7 @@ def main():
                     page.locator('#rows tr').first.wait_for()
                     assert page.locator('#entity').input_value() == code
                     assert page.locator('#method a[href="/stormtracks/events/dorian-2019/"]').count() == 1
+                check_coasts(page, shots)
                 check_noaa(page, shots)
                 assert not errors,errors;browser.close()
         finally:server.shutdown()

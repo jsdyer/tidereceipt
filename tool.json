@@ -1,7 +1,7 @@
 {
   "id": "tidereceipt",
   "title": "Tide Receipt",
-  "description": "Compare saved Canadian tide predictions with gauge readings, or replay six-minute NOAA tides and measured levels on dates you choose.",
+  "description": "Check Canadian tide predictions against actual readings, compare Canadian and Dutch daily ranges, or replay US tides.",
   "category": "places",
   "tags": [
     "tides",
@@ -10,7 +10,12 @@
     "water levels",
     "NOAA CO-OPS",
     "US tides",
-    "MLLW"
+    "MLLW",
+    "Rijkswaterstaat",
+    "Netherlands",
+    "Canadian and Dutch harbours",
+    "tidal range",
+    "daily water level change"
   ],
   "icon": "history",
   "url": "/tidereceipt/",
@@ -19,8 +24,8 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Canadian Hydrographic Service receipts match predictions saved in advance to later readings. NOAA CO-OPS supplies historical replays and on-demand comparisons.",
-    "cadence": "Canadian gauges every 6 hours · NOAA on request"
+    "detail": "Canadian Hydrographic Service receipts match saved predictions to later readings. Rijkswaterstaat supplies Dutch observations. NOAA CO-OPS supplies US replays.",
+    "cadence": "Canadian gauges every 6 hours · Dutch gauges daily · NOAA on request"
   },
   "result_directory": {
     "path": "stations/",

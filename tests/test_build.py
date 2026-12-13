@@ -79,7 +79,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(len(paths), len(set(paths)))
         for url in paths:
             local = url.removeprefix("https://coolcode.ca/tidereceipt/")
-            self.assertTrue(local.startswith("stations/") or local == "us/")
+            self.assertTrue(local.startswith("stations/") or local in ("us/", "coasts/"))
             self.assertIn(f'rel="canonical" href="{url}"', (output / local / "index.html").read_text())
 
     def test_browser_access_is_explicit(self):
