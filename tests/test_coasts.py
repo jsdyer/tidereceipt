@@ -70,8 +70,9 @@ class CoastTests(unittest.TestCase):
             with patch("coasts.now", return_value=date("2026-12-12T13:30:00Z")):
                 refresh(root)
             download.assert_not_called()
-            with patch("coasts.now", return_value=date("2026-12-13T01:30:00Z")):
+            with patch("coasts.now", return_value=date("2026-12-13T01:30:00Z")), patch("builtins.print") as warning:
                 refresh(root)
+            warning.assert_called_once_with("::warning::Keeping previous Dutch gauge history for delfzijl (OSError)")
             download.assert_called_once()
             self.assertEqual(json.loads(download.call_args.args[0].data)["Periode"]["Begindatumtijd"],
                              "2026-12-12T00:00:00.000+00:00")
