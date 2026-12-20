@@ -7,6 +7,33 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
+def check_reader(page):
+    """Displayed UTC hour and values must agree with the existing evidence rows."""
+    def compare(index):
+        cells = page.locator('#rows tr').nth(index).locator('td').all_inner_texts()
+        assert page.inner_text('#stamp') == cells[0]
+        assert page.inner_text('#predicted') == cells[1] + ' m'
+        assert page.inner_text('#actual') == ('Pending' if cells[2] == 'Awaiting observation' else cells[2] + ' m')
+        assert page.inner_text('#gap') == cells[3]
+    compare(0)
+    page.press('#hour', 'ArrowRight')
+    compare(1)
+    page.set_viewport_size({'width':320,'height':900})
+    assert page.locator('.tide-tabs a:visible').count() == 3
+    page.wait_for_function("document.querySelector('#chart svg').viewBox.baseVal.width < 320")
+    compare(1)
+    chart = page.locator('#chart svg')
+    chart.click(position={'x':chart.bounding_box()['width'] - 8, 'y':50})
+    compare(-1)
+    page.select_option('#filter','pending')
+    if page.locator('#rows tr').count():
+        compare(0)
+    else:
+        assert page.locator('#reader').is_hidden()
+    page.select_option('#filter','all')
+    compare(0)
+    page.set_viewport_size({'width':1280,'height':900})
+
 def check_coasts(page, shots):
     page.click('.tide-tabs a[href="./coasts/"]')
     page.wait_for_selector("#plot path")
@@ -107,7 +134,7 @@ def main():
                 browser=p.chromium.launch(executable_path=os.getenv("CHROME_BIN"));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/{slug}/');page.locator('#receipt option').first.wait_for(state='attached');page.locator('#rows tr').first.wait_for()
                 assert page.locator('#chart svg').count()==1
-                page.select_option('#filter','pending');page.select_option('#filter','all')
+                check_reader(page)
                 with page.expect_download() as info:page.click('#export')
                 download=info.value;assert download.suggested_filename.endswith('.csv')
                 entities=page.locator('#entity option').count()

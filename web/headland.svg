@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 234" fill="none">
+  <!-- Decorative headland, independent of the station being viewed. -->
+  <defs>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path stroke="#144352" opacity=".42" d="M0 0V4"/>
+    </pattern>
+    <pattern id="ripple" width="148" height="18" patternUnits="userSpaceOnUse">
+      <path stroke="#c0e5d6" stroke-linecap="round" d="M10 1h52m8 1h9m21 6h36M43 13h43m-65-3h5m96 6h6"/>
+    </pattern>
+    <path id="rock" d="M306 199l12-10 35-6 28-22 32-5 27-20 39-1 24-7 17 6 44 6 42 12 54-1v83H516l-62-17-64-6z"/>
+    <path id="fir" d="M0 0l5-12-3 2 5-12-2 1 4-15 4 15-2-1 6 12-4-2 6 12z"/>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#bfdedc"/><stop offset=".68" stop-color="#f9e9c6"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#f9f5e9"/><stop offset=".38" stop-color="#f9f5e9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h660v234H0z"/>
+  <circle fill="#ed8d50" cx="316" cy="113" r="72"/>
+  <path stroke="#fff3d2" stroke-width="2" d="M150 84h119m-84 6h104m-70-28h31m104 48h70m-36-5h62m94-40h112m-70-5h55"/>
+  <path stroke="#163c51" stroke-width="2" stroke-linecap="round" d="M122 57q10-2 15 5 4-10 12-11m17-9q7 0 9 5 2-6 8-7m-9 28q6-1 9 4 3-7 11-7m159-39q10 1 14 8 4-7 13-7"/>
+  <path fill="#8db6b6" d="M0 110l67 6 53-18 45 25 15-3 38 12 30-4 37 15 26-6 44 11 26-10 17 2 61-24 90 5 57-13 54 6v62H0z"/>
+  <path fill="#4c8790" d="M0 130l60 2 55-9 40 9 41 2 53 18 36 3 42 9 21-3 73-21 39 5 90-14 110-8v51H0z"/>
+  <path fill="#258694" d="M0 164h660v70H0z"/>
+  <path fill="#106572" d="M0 196l217-10 116 4 327-15v59H0z"/>
+  <path fill="url(#ripple)" d="M0 164h660v70H0z"/>
+  <path stroke="#ffda97" stroke-width="3" d="M245 166h134m-110 6h69m-28 5h35m-60 4h41m-62 5h44m-25 7h17"/>
+  <path fill="#f9f5e9" d="M205 119v48h-25zm4 11v37h14z"/>
+  <path fill="#163c51" d="M175 169h54l-10 6h-36zM206 118h2v51h-2z"/>
+  <path fill="#c75836" d="M206 118h-13l13 5z"/>
+  <path stroke="#fff2cc" d="M118 177h108m-40 4h18"/>
+  <g fill="#185966">
+    <use href="#fir" transform="translate(563 149) scale(.9)"/><use href="#fir" transform="translate(575 152) scale(1.2)"/>
+    <use href="#fir" transform="translate(591 152) scale(.8)"/><use href="#fir" transform="translate(599 155) scale(1.35)"/>
+    <use href="#fir" transform="translate(620 157) scale(1.7)"/><use href="#fir" transform="translate(643 156) scale(2.4)"/>
+  </g>
+  <use href="#rock" fill="#173d50"/>
+  <use href="#rock" fill="url(#lines)"/>
+  <path fill="#377784" d="M322 193l32-10 28-22 32-4-38 30zm69-9 48-46 42-2-56 16zm18 14 48-38 25-6-44 32zm90-61 63 8 42 12-72-1-22 29-28 6 42-44zM660 166l-43 3-40 28 35-11 48 1z"/>
+  <path stroke="#94c0b5" stroke-width="2" d="M396 163l18-4 28-21 32-1m-15 38 18-15m-63 51 34-7 6-10m47-55 39 8m72 26 48-5"/>
+  <path fill="#faf4da" stroke="#173d50" stroke-width="2" d="M503 105h43v31h-43z"/>
+  <path fill="#c94c32" d="M490 111l15-18h39l13 18z"/>
+  <path fill="#173d50" d="M526 116h10v20h-10zm-16 0h7v8h-7zm21-31h7v12h-7z"/>
+  <path fill="#fdf4d8" stroke="#173d50" stroke-width="2" d="M462 55h30l14 81h-58z"/>
+  <path fill="#c94c32" d="M458 84h38l4 20h-46z"/>
+  <path fill="url(#lines)" d="M482 55h10l14 81h-20z"/>
+  <path fill="#143849" d="M471 118h10v18h-10zm2-51h6v10h-6zm0 23h6v8h-6zm-20-38h48l-8 8h-32z"/>
+  <path fill="#ffd28a" stroke="#143849" stroke-width="3" d="M465 33h24v18h-24z"/>
+  <path stroke="#143849" stroke-width="1.5" d="M454 52V42h46v10m-29-19v18m11-18v18m-5-30V10"/>
+  <path fill="#c94c32" stroke="#143849" stroke-width="2" d="M459 33l18-15 18 15z"/>
+  <path stroke="#fdf6dd" stroke-width="2" d="M309 201h66m-17 4h45m-15 3h47m-28 7h67m-40 7h53m-30 5h51"/>
+  <path fill="url(#fade)" d="M0 0h660v234H0z"/>
+</svg>

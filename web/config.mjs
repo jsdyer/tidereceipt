@@ -6,7 +6,7 @@ export default {
   "staleHours": 10,
   "text": {
     "eyebrow": "COASTAL OBSERVATIONS / CANADA",
-    "intro": "How close was the tide table to the water level at your harbour? Choose a Canadian gauge to compare an hourly prediction with the reading taken there.",
+    "intro": "Choose a harbour to compare hourly tide predictions with the water levels recorded at the gauge.",
     "entity-label": "Tide gauge",
     "bias-help": "Positive = prediction above the gauge",
     "cadence": "Collected every six hours. Each receipt saves the next 72 hourly tide predictions; later runs retrieve gauge readings.",
